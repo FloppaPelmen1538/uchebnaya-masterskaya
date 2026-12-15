@@ -1,0 +1,15 @@
+.filters { display: flex; gap: 14px; margin-bottom: 20px; }
+.search, .select { position: relative; display: flex; align-items: center; }
+.search { flex: 1; min-width: 0; }
+.select { width: 216px; }
+.filters svg { color: var(--muted); }
+.filters > div > svg { position: absolute; left: 15px; pointer-events: none; }
+.select > svg:last-child { left: auto; right: 14px; }
+.filters input, .filters select { padding: 11px 42px; }
+.filters select { appearance: none; }
+.search button { position: absolute; right: 4px; padding: 10px; display: flex; }
+@media (max-width: 640px) {
+  .filters { flex-direction: column; gap: 10px; margin-bottom: 14px; }
+  .select { width: 100%; }
+  .search input::placeholder { font-size: 13px; }
+}

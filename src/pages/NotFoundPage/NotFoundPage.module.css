@@ -1,0 +1,3 @@
+.page { text-align: center; margin: 15vh auto; }
+.page a { display: inline-block; margin-top: 18px; color: var(--primary); }
+.page a:hover { text-decoration: underline; }

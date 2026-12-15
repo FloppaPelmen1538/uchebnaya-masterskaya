@@ -1,0 +1,39 @@
+.header { background: white; border-bottom: 1px solid var(--border); }
+.inner, .brand, .actions, .button, .logo { display: flex; align-items: center; }
+.inner {
+  max-width: var(--width);
+  width: 92%;
+  min-height: 72px;
+  margin: auto;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand { gap: 12px; font-size: 19px; font-weight: 660; letter-spacing: -.035em; line-height: 1.15; }
+.logo {
+  background: var(--primary);
+  color: white;
+  width: 37px;
+  height: 37px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  justify-content: center;
+}
+.actions { gap: 18px; font-size: 14px; }
+.button {
+  gap: 8px;
+  padding: 8px 15px;
+  border: 1px solid #ced8e5;
+  color: var(--primary);
+  font-weight: 570;
+  font-size: 14px;
+  border-radius: 7px;
+}
+.button:hover { background: #f1f6fc; border-color: #99b5d7; }
+@media (max-width: 720px) {
+  .inner { width: calc(100% - 32px); min-height: 64px; }
+  .brand { font-size: 16px; gap: 8px; }
+  .logo { width: 32px; height: 32px; }
+  .logo svg { width: 19px; }
+  .actions span { display: none; }
+  .button { padding: 8px 10px; gap: 6px; }
+}
