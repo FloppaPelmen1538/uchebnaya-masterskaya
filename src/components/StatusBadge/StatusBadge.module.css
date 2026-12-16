@@ -1,21 +1,12 @@
 .badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 4px 10px;
-  border-radius: 16px;
+  display: inline-block;
+  padding-left: 7px;
+  border-inline-start: 3px solid var(--status-mark);
   font-size: 13px;
   line-height: 18px;
-  font-weight: 540;
+  font-weight: 560;
   white-space: nowrap;
 }
-.badge::before {
-  content: '';
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--dot);
-}
-.new { color: #215ba6; background: #eaf2fe; --dot: #377cdb; }
-.in_progress { color: #895609; background: #fff4dc; --dot: #df9618; }
-.completed { color: #16704b; background: #e6f6ed; --dot: #2ba26c; }
+.new { --status-mark: #9c7017; color: #6a470d; }
+.in_progress { --status-mark: #486d94; color: #335570; }
+.completed { --status-mark: #447359; color: #365645; }

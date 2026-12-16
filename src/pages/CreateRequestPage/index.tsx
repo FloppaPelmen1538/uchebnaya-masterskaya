@@ -10,7 +10,7 @@ import type { RequestState } from '../../types/api'
 import styles from './CreateRequestPage.module.css'
 
 const fields = [
-  { key: 'title', label: 'Неисправность', example: 'Например, проектор не включается' },
+  { key: 'title', label: 'Неисправность', example: 'Не включается проектор' },
   { key: 'equipment', label: 'Оборудование', example: 'Проектор' },
   { key: 'room', label: 'Аудитория', example: 'Б-214' },
   { key: 'description', label: 'Описание', example: 'Что произошло и как найти оборудование?' },

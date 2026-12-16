@@ -64,8 +64,12 @@ export function RequestsPage() {
           <Plus aria-hidden size={19} /> Создать заявку
         </Link>
       </div>
-      <RequestFilters query={query} status={status} onChange={update} />
-      {renderResults()}
+      <div className={styles.journal}>
+        <RequestFilters query={query} status={status} onChange={update} />
+        <section className={styles.results} aria-label="Результаты поиска">
+          {renderResults()}
+        </section>
+      </div>
     </>
   )
 }

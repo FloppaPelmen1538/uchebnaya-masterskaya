@@ -1,15 +1,35 @@
-.filters { display: flex; gap: 14px; margin-bottom: 20px; }
-.search, .select { position: relative; display: flex; align-items: center; }
-.search { flex: 1; min-width: 0; }
-.select { width: 216px; }
-.filters svg { color: var(--muted); }
-.filters > div > svg { position: absolute; left: 15px; pointer-events: none; }
-.select > svg:last-child { left: auto; right: 14px; }
-.filters input, .filters select { padding: 11px 42px; }
-.filters select { appearance: none; }
-.search button { position: absolute; right: 4px; padding: 10px; display: flex; }
-@media (max-width: 640px) {
-  .filters { flex-direction: column; gap: 10px; margin-bottom: 14px; }
+.filters { display: grid; gap: 18px; }
+.label { display: block; margin-bottom: 7px; font-size: 13px; font-weight: 670; }
+.search, .select { position: relative; display: flex; align-items: center; min-width: 0; }
+.search > svg, .select > svg { position: absolute; color: var(--muted); pointer-events: none; }
+.search > svg { left: 10px; }
+.search input { padding-inline: 33px 34px; }
+.search button { position: absolute; right: 2px; padding: 9px; display: flex; color: var(--muted); }
+.statuses { min-width: 0; padding: 0; margin: 0; border: 0; }
+.option {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  min-height: 38px;
+  padding: 5px 8px;
+  font-size: 14px;
+  border-inline-start: 2px solid transparent;
+  cursor: pointer;
+}
+.option input { margin: 0; accent-color: var(--primary); }
+.option:hover { background: #eaece5; }
+.option:has(input:checked) { background: #e4e9e1; border-color: var(--primary); font-weight: 610; }
+.select { display: none; }
+.select select { appearance: none; padding-right: 32px; }
+.select > svg { right: 10px; }
+
+@media (max-width: 900px) {
+  .filters { display: flex; align-items: end; gap: 10px; }
+  .filters > div:first-child { flex: 1; min-width: 0; }
+  .statuses { display: none; }
+  .select { display: flex; width: min(42%, 190px); }
+}
+@media (max-width: 370px) {
+  .filters { display: grid; }
   .select { width: 100%; }
-  .search input::placeholder { font-size: 13px; }
 }

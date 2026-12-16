@@ -1,20 +1,9 @@
 import { Link, useLocation } from 'react-router-dom'
-import {
-  ArrowDown, ArrowUp, Camera, ChevronLeft, ChevronRight, Headphones,
-  Keyboard, Laptop, Monitor, Mouse, Network, PcCase, Presentation,
-  Printer, Projector, ScanLine, Speaker, Wrench, type LucideIcon,
-} from 'lucide-react'
+import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight } from 'lucide-react'
 import { formatDate, type RepairRequest } from '../../types/request'
 import { StatusBadge } from '../StatusBadge'
 import styles from './RequestList.module.css'
 
-const equipmentIcons: Record<string, LucideIcon> = {
-  'Компьютерная мышь': Mouse, 'Монитор': Monitor, 'Лазерный принтер': Printer,
-  'Клавиатура': Keyboard, 'Проектор': Projector, 'Акустическая система': Speaker,
-  'Ноутбук': Laptop, 'Сетевой коммутатор': Network, 'Веб-камера': Camera,
-  'Сканер': ScanLine, 'Гарнитура': Headphones, 'Интерактивная доска': Presentation,
-  'Системный блок': PcCase,
-}
 const pageSize = 8
 
 interface Props {
@@ -51,31 +40,21 @@ export function RequestList({ items, page, ascending, onSort, onPage }: Props) {
                 Дата <Arrow size={15} aria-hidden />
               </button>
             </th>
-            <th aria-label="Открыть" />
           </tr>
         </thead>
         <tbody>
-          {rows.map(item => {
-            const Icon = Object.hasOwn(equipmentIcons, item.equipment) ? equipmentIcons[item.equipment] : Wrench
-            return (
-              <tr key={item.id}>
-                <td className={styles.id}>{item.id}</td>
-                <td className={styles.issue}>
-                  <div className={styles.info}>
-                    <span className={styles.icon}><Icon aria-hidden size={20} strokeWidth={1.8} /></span>
-                    <div>
-                      <Link to={'/requests/' + item.id} state={{ search }}>{item.title}</Link>
-                      <div className={styles.equipment}>{item.equipment}</div>
-                    </div>
-                  </div>
-                </td>
-                <td className={styles.room}>{item.room}</td>
-                <td className={styles.status}><StatusBadge status={item.status} /></td>
-                <td className={styles.date}><time dateTime={item.createdAt}>{formatDate(item.createdAt)}</time></td>
-                <td className={styles.arrow}><ChevronRight size={18} aria-hidden /></td>
-              </tr>
-            )
-          })}
+          {rows.map(item => (
+            <tr key={item.id}>
+              <td className={styles.id}>№ {item.id}</td>
+              <td className={styles.issue}>
+                <Link to={'/requests/' + item.id} state={{ search }}>{item.title}</Link>
+                <div className={styles.equipment}>{item.equipment}</div>
+              </td>
+              <td className={styles.room}>{item.room}</td>
+              <td className={styles.status}><StatusBadge status={item.status} /></td>
+              <td className={styles.date}><time dateTime={item.createdAt}>{formatDate(item.createdAt)}</time></td>
+            </tr>
+          ))}
         </tbody>
       </table>
       <div className={styles.footer}>

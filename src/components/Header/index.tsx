@@ -16,7 +16,7 @@ export function Header() {
     <header className={styles.header}>
       <div className={styles.inner}>
         <Link to="/" className={styles.brand}>
-          <span className={styles.logo}><Wrench size={22} aria-hidden /></span>
+          <span className={styles.logo}><Wrench size={19} aria-hidden /></span>
           Учебная мастерская
         </Link>
         {checking ? <span role="status">Вход…</span> : user ? (

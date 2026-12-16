@@ -52,14 +52,18 @@ export function RequestPage() {
           <StatusBadge status={item.status} />
         </div>
         <h1>{item.title}</h1>
-        <dl>
-          <div><dt>Оборудование</dt><dd>{item.equipment}</dd></div>
-          <div><dt>Аудитория</dt><dd>{item.room}</dd></div>
-          <div><dt>Автор</dt><dd>{item.author}</dd></div>
-          <div><dt>Дата создания</dt><dd>{formatDate(item.createdAt)}</dd></div>
-        </dl>
-        <h2>Описание</h2>
-        <p>{item.description}</p>
+        <div className={styles.details}>
+          <dl>
+            <div><dt>Оборудование</dt><dd>{item.equipment}</dd></div>
+            <div><dt>Аудитория</dt><dd>{item.room}</dd></div>
+            <div><dt>Автор</dt><dd>{item.author}</dd></div>
+            <div><dt>Дата создания</dt><dd>{formatDate(item.createdAt)}</dd></div>
+          </dl>
+          <section>
+            <h2>Описание</h2>
+            <p>{item.description}</p>
+          </section>
+        </div>
       </article>
     )
   }

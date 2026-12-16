@@ -1,17 +1,15 @@
 .box {
   display: grid;
-  justify-items: center;
-  align-content: center;
-  text-align: center;
-  gap: 12px;
-  min-height: 230px;
-  padding: 24px;
-  background: #fff;
-  border-radius: 8px;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 8px 12px;
+  min-height: 100px;
+  padding: 18px;
+  background: var(--paper);
   border: 1px solid var(--border);
   color: var(--muted);
 }
-.box button { display: flex; align-items: center; gap: 7px; color: var(--primary); font-weight: 570; }
+.box button { grid-column: 2; justify-self: start; display: flex; align-items: center; gap: 7px; color: var(--primary); font-weight: 630; min-height: 36px; }
 .box button:hover { text-decoration: underline; }
 .spinner { animation: spin 1s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }

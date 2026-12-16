@@ -5,12 +5,12 @@
   display: grid;
   padding: clamp(20px, 4vw, 32px);
   gap: 20px;
-  background: white;
+  background: var(--paper);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-top: 4px solid var(--ink);
   font-size: 14px;
 }
-.form h1 { font-size: 26px; }
+.form h1 { font-size: 28px; }
 .form p { color: var(--muted); }
 .form h1 + p { margin-top: -12px; }
 .form label { display: block; font-weight: 560; }
@@ -19,7 +19,7 @@
 .password { position: relative; }
 .password input { padding-right: 45px; }
 .password button { display: grid; place-items: center; position: absolute; inset: 0 0 0 auto; width: 44px; color: var(--muted); }
-.submit { padding: 12px; background: var(--primary); color: white; border-radius: 7px; font-weight: 580; }
-.submit:hover { background: #184a8c; }
+.submit { padding: 12px; background: var(--primary); color: var(--paper); border-radius: 3px; font-weight: 630; }
+.submit:hover { background: var(--primary-hover); }
 .demo { border-top: 1px solid var(--border); padding-top: 15px; line-height: 1.7; }
-.demo b { font-weight: 600; color: #303e51; }
+.demo b { font-weight: 600; color: var(--ink); }
